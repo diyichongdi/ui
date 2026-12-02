@@ -1,0 +1,446 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星辰VPN — 控制面板</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#9B2F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C2410C',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#0051AF',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0069DE',
+        'light-on-tertiary-container': '#ECF0FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1F1B17',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E2D8D2',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF2EB',
+        'light-surface-container': '#F6ECE6',
+        'light-surface-container-high': '#F0E6E0',
+        'light-surface-container-highest': '#EAE1DA',
+        'light-on-surface': '#1F1B17',
+        'light-surface-variant': '#FFDBD0',
+        'light-on-surface-variant': '#59413A',
+        'light-outline': '#8D7168',
+        'light-outline-variant': '#E1BFB5',
+        'light-inverse-surface': '#342F2B',
+        'light-inverse-on-surface': '#F9EFE8',
+        'light-inverse-primary': '#FFB59D',
+        'dark-primary': '#FFB59D',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#C2410C',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#ADC6FF',
+        'dark-on-tertiary': '#002E69',
+        'dark-tertiary-container': '#0069DE',
+        'dark-on-tertiary-container': '#ECF0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#17130F',
+        'dark-on-background': '#EAE1DA',
+        'dark-surface': '#17130F',
+        'dark-surface-dim': '#17130F',
+        'dark-surface-bright': '#3E3834',
+        'dark-surface-container-lowest': '#110D0A',
+        'dark-surface-container-low': '#1F1B17',
+        'dark-surface-container': '#231F1B',
+        'dark-surface-container-high': '#2E2925',
+        'dark-surface-container-highest': '#393430',
+        'dark-on-surface': '#EAE1DA',
+        'dark-surface-variant': '#59413A',
+        'dark-on-surface-variant': '#E1BFB5',
+        'dark-outline': '#A88A81',
+        'dark-outline-variant': '#59413A',
+        'dark-inverse-surface': '#EAE1DA',
+        'dark-inverse-on-surface': '#342F2B',
+        'dark-inverse-primary': '#AC3400',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-expand': '360ms',
+        'detail-reveal': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-expand': '0ms',
+        'detail-reveal': '80ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'detail-reveal': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Windows 11 Acrylic/Mica Taskbar & Flyout Motion */
+    .win11-taskbar {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      box-shadow: 0 8px 28px rgba(31, 27, 23, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .win11-flyout {
+      background: rgba(252, 247, 243, 0.92);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      box-shadow: 0 20px 48px rgba(31, 27, 23, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transform-origin: top center;
+      transform: translateY(-10px) scaleY(0.92);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease-out;
+    }
+
+    .win11-dock-wrapper:hover .win11-flyout,
+    .win11-dock-wrapper:focus-within .win11-flyout {
+      transform: translateY(0) scaleY(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .win11-menu-item {
+      transition: background-color 140ms ease-out, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .win11-menu-item:hover {
+      transform: translateX(4px);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-surface-variant selection:text-light-on-surface">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Floating Windows 11 Taskbar Navigation (Hover to Expand Downward) -->
+    <header class="sticky top-0 z-40 pt-gutter-md px-page-margin">
+      <div class="win11-dock-wrapper relative max-w-[880px] mx-auto">
+        <!-- Main Win11 Taskbar Pill -->
+        <div class="win11-taskbar rounded-xl border border-light-outline-variant px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-md">
+          <!-- Left: Brand Logo & Title -->
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../beamlink-home/BeamLinkHome.html" aria-label="返回首页" class="block w-9 h-9 rounded-full overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwawMvJHr5rV7ypSt15mxvFfS6BPTNgPz_iDCBigd2YjBC91B1tRRsuMuT1XE_JbCn9XS3jJucysXxiID5qIx9IyzBHU4EgdgvetTKZi4OFJmZVO5mvGb3pU0nfJFlXqPIRzS2Vg9bYEmEkUar6MHxgJlihRDg1A34KGePlHiW8teYym-VGAKDsCnmMWQi_qb-r1dMMKEpsSOmgjWhy5N-fIvRa6RvfNmby56ZuU5s8Ytloe_J4PDUvw" alt="星辰VPN 品牌 Logo" class="w-full h-full object-cover">
+            </a>
+            <span class="font-title text-title-md text-light-on-surface hidden sm:inline" data-design-text-token="title-md">星辰VPN</span>
+          </div>
+
+          <!-- Center: Win11 Taskbar App Icons + Active Bottom Indicator -->
+          <nav aria-label="控制台导航" class="flex items-center gap-gutter-xs">
+            <a href="../beamlink-dashboard/BeamLinkDashboard.html" data-component-id="win11-taskbar-active" data-component-type="chip" data-component-variant="win11-active" aria-current="page" class="relative inline-flex items-center gap-gutter-xs rounded-DEFAULT px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface font-label text-label-md shadow-xs">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md">总览</span>
+              <span class="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+            </a>
+
+            <a href="../beamlink-store/BeamLinkStore.html" data-component-id="win11-taskbar-item" data-component-type="chip" data-component-variant="win11-item" class="inline-flex items-center gap-gutter-xs rounded-DEFAULT px-gutter-md py-gutter-sm text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+              <span data-design-text-token="label-md">商店</span>
+            </a>
+
+            <a href="../beamlink-nodes/BeamLinkNodes.html" data-component-id="win11-taskbar-item" data-component-type="chip" data-component-variant="win11-item" class="inline-flex items-center gap-gutter-xs rounded-DEFAULT px-gutter-md py-gutter-sm text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dns</span>
+              <span data-design-text-token="label-md">节点</span>
+            </a>
+
+            <a href="../beamlink-invite/BeamLinkInvite.html" data-component-id="win11-taskbar-item" data-component-type="chip" data-component-variant="win11-item" class="inline-flex items-center gap-gutter-xs rounded-DEFAULT px-gutter-md py-gutter-sm text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group_add</span>
+              <span data-design-text-token="label-md">邀请</span>
+            </a>
+
+            <a href="../beamlink-help/BeamLinkHelp.html" data-component-id="win11-taskbar-item" data-component-type="chip" data-component-variant="win11-item" class="inline-flex items-center gap-gutter-xs rounded-DEFAULT px-gutter-md py-gutter-sm text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+              <span data-design-text-token="label-md">帮助</span>
+            </a>
+          </nav>
+
+          <!-- Right: User Status & Hover Hint -->
+          <div class="flex items-center gap-gutter-xs">
+            <a href="../beamlink-profile/BeamLinkProfile.html" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+              <span data-design-text-token="label-md">我的</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Windows 11 Taskbar Right-Click / Flyout Menu (Auto Expands Downward on Hover) -->
+        <div class="win11-flyout absolute top-[calc(100%+8px)] left-0 right-0 rounded-xl border border-light-outline-variant p-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <!-- Flyout Column 1: Quick Actions (Win11 Context Menu List) -->
+            <div class="rounded-lg bg-light-surface-container-lowest/90 border border-light-outline-variant/60 p-gutter-sm flex flex-col gap-gutter-xs">
+              <p class="px-gutter-sm py-gutter-xs font-label text-label-md text-light-outline" data-design-text-token="label-md">快捷操作</p>
+              <button type="button" class="win11-menu-item w-full flex items-center justify-between rounded-DEFAULT px-gutter-sm py-gutter-sm text-left hover:bg-light-surface-container">
+                <span class="flex items-center gap-gutter-sm text-body-md text-light-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">qr_code_2</span>
+                  <span data-design-text-token="body-md">一键导入订阅</span>
+                </span>
+                <span class="font-mono text-label-md text-light-outline" data-design-text-token="label-md">Clash</span>
+              </button>
+              <button type="button" class="win11-menu-item w-full flex items-center justify-between rounded-DEFAULT px-gutter-sm py-gutter-sm text-left hover:bg-light-surface-container">
+                <span class="flex items-center gap-gutter-sm text-body-md text-light-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">speed</span>
+                  <span data-design-text-token="body-md">节点延迟测速</span>
+                </span>
+                <span class="font-mono text-label-md text-light-secondary tabular-nums" data-design-text-token="label-md">18 ms</span>
+              </button>
+              <button type="button" class="win11-menu-item w-full flex items-center justify-between rounded-DEFAULT px-gutter-sm py-gutter-sm text-left hover:bg-light-surface-container">
+                <span class="flex items-center gap-gutter-sm text-body-md text-light-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">support_agent</span>
+                  <span data-design-text-token="body-md">提交工单支持</span>
+                </span>
+                <span class="font-mono text-label-md text-light-outline" data-design-text-token="label-md">24h</span>
+              </button>
+            </div>
+
+            <!-- Flyout Column 2: Subscription Overview Card -->
+            <div class="rounded-lg bg-light-surface-container-lowest/90 border border-light-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">全流媒体套餐</span>
+                <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs font-label text-label-md" data-design-text-token="label-md">生效中</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between font-mono text-mono-md text-light-on-surface tabular-nums">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">已用流量</span>
+                  <span data-design-text-token="mono-md">142 / 300 GB</span>
+                </div>
+                <div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full w-[28%] rounded-full bg-light-primary"></div>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">下次重置：2026-12-28</p>
+              </div>
+            </div>
+
+            <!-- Flyout Column 3: Account & Return -->
+            <div class="rounded-lg bg-light-surface-container-lowest/90 border border-light-outline-variant/60 p-gutter-sm flex flex-col justify-between gap-gutter-xs">
+              <div class="px-gutter-sm py-gutter-xs flex items-center justify-between border-b border-light-outline-variant/50">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">UID #80421</span>
+                <span class="font-mono text-label-md text-light-primary tabular-nums" data-design-text-token="label-md">¥46.50 返利</span>
+              </div>
+              <button type="button" class="win11-menu-item w-full flex items-center justify-between rounded-DEFAULT px-gutter-sm py-gutter-sm text-left hover:bg-light-surface-container">
+                <span class="flex items-center gap-gutter-sm text-body-md text-light-on-surface">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+                  <span data-design-text-token="body-md">账号与安全设置</span>
+                </span>
+                <span class="material-symbols-outlined text-[16px] text-light-outline" aria-hidden="true">chevron_right</span>
+              </button>
+              <a href="../beamlink-home/BeamLinkHome.html" class="win11-menu-item w-full flex items-center justify-between rounded-DEFAULT px-gutter-sm py-gutter-sm text-left hover:bg-light-error-container/50 text-light-error">
+                <span class="flex items-center gap-gutter-sm text-body-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                  <span data-design-text-token="body-md">退出返回首页</span>
+                </span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content: Centered 4 Reserved Announcement Boxes -->
+    <main class="flex-1 max-w-[1120px] w-full mx-auto px-page-margin py-section flex flex-col justify-center gap-gutter-xl">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">控制面板 · 公告中心</span>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">系统公告与通知预留区</h1>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">悬停顶部 Win11 样式任务栏可展开快捷操作面板</p>
+      </div>
+
+      <!-- 2x2 Balanced Grid of 4 Reserved Announcement Boxes -->
+      <section aria-label="公告栏预留区" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+        <!-- Announcement Box 01 -->
+        <article data-component-id="card-announcement" data-component-type="card" data-component-variant="announcement" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm transition-colors duration-state-change hover:border-light-primary">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-variant text-light-primary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+                </span>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">公告框 01 · 系统重要通知</h2>
+              </div>
+              <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md" data-design-text-token="label-md">置顶预留</span>
+            </header>
+
+            <div class="rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-low p-gutter-lg min-h-[120px] flex flex-col justify-center gap-gutter-xs">
+              <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">[ 预留公告标题位置 ]</p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">此处预留用于展示全站置顶公告、服务条款更新或重大版本发布通知内容。</p>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/60 font-mono text-label-md text-light-on-surface-variant tabular-nums">
+            <span data-design-text-token="label-md">SLOT #01 · RESERVED</span>
+            <span data-design-text-token="label-md">2026-12-02</span>
+          </footer>
+        </article>
+
+        <!-- Announcement Box 02 -->
+        <article data-component-id="card-announcement" data-component-type="card" data-component-variant="announcement" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm transition-colors duration-state-change hover:border-light-primary">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dns</span>
+                </span>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">公告框 02 · 节点维护动态</h2>
+              </div>
+              <span class="rounded-full bg-light-surface-container px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">运维预留</span>
+            </header>
+
+            <div class="rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-low p-gutter-lg min-h-[120px] flex flex-col justify-center gap-gutter-xs">
+              <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">[ 预留节点维护说明 ]</p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">此处预留用于发布 IEPL / IPLC 节点扩容、线路割接及临时维护时段提示。</p>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/60 font-mono text-label-md text-light-on-surface-variant tabular-nums">
+            <span data-design-text-token="label-md">SLOT #02 · RESERVED</span>
+            <span data-design-text-token="label-md">2026-12-02</span>
+          </footer>
+        </article>
+
+        <!-- Announcement Box 03 -->
+        <article data-component-id="card-announcement" data-component-type="card" data-component-variant="announcement" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm transition-colors duration-state-change hover:border-light-primary">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-tertiary-container/20 text-light-tertiary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">devices</span>
+                </span>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">公告框 03 · 客户端教程与更新</h2>
+              </div>
+              <span class="rounded-full bg-light-surface-container px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">指南预留</span>
+            </header>
+
+            <div class="rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-low p-gutter-lg min-h-[120px] flex flex-col justify-center gap-gutter-xs">
+              <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">[ 预留客户端更新日志 ]</p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">此处预留用于放置 Clash Verge、Shadowrocket 等客户端订阅配置教程与版本提醒。</p>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/60 font-mono text-label-md text-light-on-surface-variant tabular-nums">
+            <span data-design-text-token="label-md">SLOT #03 · RESERVED</span>
+            <span data-design-text-token="label-md">2026-12-02</span>
+          </footer>
+        </article>
+
+        <!-- Announcement Box 04 -->
+        <article data-component-id="card-announcement" data-component-type="card" data-component-variant="announcement" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm transition-colors duration-state-change hover:border-light-primary">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-variant text-light-primary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">redeem</span>
+                </span>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">公告框 04 · 活动与返利说明</h2>
+              </div>
+              <span class="rounded-full bg-light-surface-container px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">活动预留</span>
+            </header>
+
+            <div class="rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-low p-gutter-lg min-h-[120px] flex flex-col justify-center gap-gutter-xs">
+              <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">[ 预留优惠活动内容 ]</p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">此处预留用于展示限时折扣码、节假日流量加赠及推广伙伴返利规则说明。</p>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/60 font-mono text-label-md text-light-on-surface-variant tabular-nums">
+            <span data-design-text-token="label-md">SLOT #04 · RESERVED</span>
+            <span data-design-text-token="label-md">2026-12-02</span>
+          </footer>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant/60 bg-light-surface">
+      <div class="max-w-[1120px] mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-body-md text-light-on-surface-variant">
+        <span data-design-text-token="body-md">星辰VPN · 会员控制面板</span>
+        <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">Session encrypted · TLS 1.3</span>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
